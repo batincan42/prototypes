@@ -1,0 +1,1 @@
+import{c as r}from"./c-APJFLAXE.js";self.onmessage=a=>{let e=a.data;try{let{puzzle:s,rounds:o,params:t}=r(e);self.postMessage({n:e,cords:s.cords.map(n=>n.pts),beads:s.beads,rounds:o,params:t})}catch(s){self.postMessage({n:e,error:String(s)})}};

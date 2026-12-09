@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#173752">
+  <meta name="description" content="Drop Wreck: slide the crane, drop wrecking balls, saws, bombs and black holes, and smash every pot in a tall tower.">
+  <title>Drop Wreck</title>
+  <meta name="claude:search" content="A mobile physics puzzle game prototype in 3D. Drag a crane across the top of a tall tower and let go to drop a ball: wrecking balls smash, saw balls slice wooden planks, bombs explode when two touch, black holes pull pieces in, cluster balls burst and fire balls set wood alight. The camera and crane follow the tower down as it is wrecked. Three levels with a ball queue and a next-ball preview; smash every pot to win.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232f74d0'/%3E%3Crect x='6' y='10' width='52' height='6' rx='2' fill='%23ffc21a'/%3E%3Crect x='31' y='16' width='2' height='12' fill='%23333'/%3E%3Ccircle cx='32' cy='36' r='10' fill='%237b3fe0'/%3E%3Crect x='10' y='50' width='44' height='6' rx='2' fill='%23e39a4f'/%3E%3C/svg%3E">
+  <link rel="preload" href="vendor/fonts/fredoka-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+    <div id="frame" class="in-menu">
+
+      <canvas id="gl"></canvas>
+      <canvas id="fx"></canvas>
+
+      
+      <div id="hud-top">
+        <div class="hud-top-row">
+          <div class="coin-pill"><i class="coin"></i><span id="coins">300</span></div>
+          <div class="gear-space"></div>
+        </div>
+        <div class="hud-panels">
+          <div class="panel moves">
+            <div class="label">BALLS</div>
+            <div id="moves">10</div>
+          </div>
+          <div class="panel next">
+            <div class="label">NEXT</div>
+            <img id="next-ball" alt="" draggable="false">
+          </div>
+          <div class="panel goals">
+            <div class="label">POTS</div>
+            <div id="goals" class="goal-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="swipe-panel">
+        <div class="ball-name" id="ball-name">WRECKING BALL</div>
+        <div class="ball-info" id="ball-info">Heavy steel. Smashes wood and glass.</div>
+      </div>
+
+      <button id="btn-settings" type="button" aria-label="Settings">
+        <svg viewBox="-12 -12 24 24" aria-hidden="true">
+          <g fill="currentColor">
+            <circle r="7.2"/>
+            <rect x="-2.1" y="-10.6" width="4.2" height="21.2" rx="1.2"/>
+            <rect x="-2.1" y="-10.6" width="4.2" height="21.2" rx="1.2" transform="rotate(45)"/>
+            <rect x="-2.1" y="-10.6" width="4.2" height="21.2" rx="1.2" transform="rotate(90)"/>
+            <rect x="-2.1" y="-10.6" width="4.2" height="21.2" rx="1.2" transform="rotate(135)"/>
+          </g>
+          <circle r="3.1" fill="#29629c"/>
+        </svg>
+      </button>
+
+      <div id="hint"><span id="hint-text"></span></div>
+      <div id="hand" aria-hidden="true">
+        <svg viewBox="0 0 64 64">
+          <g fill="#fff" stroke="#1d3f7a" stroke-width="3" stroke-linejoin="round">
+            <rect x="12" y="30" width="38" height="30" rx="13"/>
+            <rect x="18" y="4" width="12" height="40" rx="6"/>
+          </g>
+          <rect x="19.5" y="26" width="9" height="20" fill="#fff"/>
+        </svg>
+      </div>
+
+      <section id="menu" class="screen">
+        <div class="menu-head">
+          <h1 class="logo"><span class="logo-color"><b>D</b><b>r</b><b>o</b><b>p</b></span><br>Wreck</h1>
+          <p class="tagline">Drop it. Smash it. Wreck it all.</p>
+        </div>
+        <div class="level-list" id="level-list"></div>
+      </section>
+
+      <section id="modal-win" class="modal">
+        <div class="card">
+          <h2>TOWER WRECKED!</h2>
+          <p id="win-text">Nice smashing.</p>
+          <div class="reward"><i class="coin"></i><span id="win-reward">+50</span></div>
+          <button id="win-next" class="btn primary" type="button">NEXT LEVEL</button>
+          <button id="win-replay" class="btn secondary" type="button">REPLAY</button>
+          <button id="win-home" class="btn ghost" type="button">HOME</button>
+        </div>
+      </section>
+
+      <section id="modal-fail" class="modal">
+        <div class="card fail">
+          <h2>OUT OF BALLS</h2>
+          <p id="fail-text">So close!</p>
+          <button id="fail-retry" class="btn primary" type="button">TRY AGAIN</button>
+          <button id="fail-home" class="btn ghost" type="button">HOME</button>
+        </div>
+      </section>
+
+      <section id="modal-settings" class="modal">
+        <div class="card">
+          <h2>PAUSED</h2>
+          <button id="set-resume" class="btn primary" type="button">RESUME</button>
+          <button id="set-sound" class="btn secondary" type="button">SOUND: ON</button>
+          <button id="set-restart" class="btn secondary" type="button">RESTART LEVEL</button>
+          <button id="set-home" class="btn ghost" type="button">HOME</button>
+        </div>
+      </section>
+
+      <div id="sim-report" class="modal"></div>
+      <div id="loading">Loading…</div>
+    </div>
+  </div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

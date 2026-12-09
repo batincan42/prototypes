@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#174b52">
+  <meta name="description" content="Crowd Pass: drag transforming cards onto a slow clay crowd to turn walkers into bridges, signs, trampolines and explosions, and get enough of them to the finish.">
+  <title>Crowd Pass</title>
+  <meta name="claude:search" content="Crowd Pass is a 3D crowd puzzle game prototype in the spirit of Lemmings. A crowd of light-blue clay people walks slowly along an obstacle course of gaps and walls; drag cards from the bottom bar onto them to turn the walkers inside a ground circle into a bridge, a turn sign, a trampoline or an explosion. Pass enough walkers through the finish to win. Three levels.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233f78cf'/%3E%3Ccircle cx='32' cy='18' r='8' fill='%23bfe0ff'/%3E%3Crect x='22' y='27' width='20' height='24' rx='10' fill='%23bfe0ff'/%3E%3C/svg%3E">
+  <link rel="preload" href="vendor/fonts/fredoka-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+    <div id="frame" class="in-menu">
+
+      <canvas id="gl"></canvas>
+      <canvas id="fx"></canvas>
+
+      <div id="hud-top">
+        <div class="hud-top-row">
+          <div class="coin-pill"><i class="coin"></i><span id="coins">300</span></div>
+          <div class="gear-space"></div>
+        </div>
+        <div class="progress">
+          <span class="lvl" id="level-num">1</span>
+          <div class="bar"><div id="progress-fill"></div><i id="progress-head"></i></div>
+          <span class="flag" aria-hidden="true"></span>
+        </div>
+        <div class="hud-panels">
+          <div class="panel">
+            <div class="label">PASSED</div>
+            <div class="value"><span id="saved">0</span><small>/<span id="target">0</span></small></div>
+          </div>
+          <div class="panel">
+            <div class="label">CROWD</div>
+            <div class="value" id="crowd">0</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="cards" aria-label="Cards"></div>
+
+      <button id="btn-settings" type="button" aria-label="Settings">
+        <svg viewBox="-12 -12 24 24" aria-hidden="true">
+          <g fill="currentColor">
+            <circle r="7.2"/>
+            <rect x="-2.1" y="-10.6" width="4.2" height="21.2" rx="1.2"/>
+            <rect x="-2.1" y="-10.6" width="4.2" height="21.2" rx="1.2" transform="rotate(45)"/>
+            <rect x="-2.1" y="-10.6" width="4.2" height="21.2" rx="1.2" transform="rotate(90)"/>
+            <rect x="-2.1" y="-10.6" width="4.2" height="21.2" rx="1.2" transform="rotate(135)"/>
+          </g>
+          <circle r="3.1" fill="#3f78cf"/>
+        </svg>
+      </button>
+
+      <div id="hint"><span id="hint-text"></span></div>
+      <div id="hand" aria-hidden="true">
+        <svg viewBox="0 0 64 64">
+          <g fill="#fff" stroke="#2f63b8" stroke-width="3" stroke-linejoin="round">
+            <rect x="12" y="30" width="38" height="30" rx="13"/>
+            <rect x="18" y="4" width="12" height="40" rx="6"/>
+          </g>
+          <rect x="19.5" y="26" width="9" height="20" fill="#fff"/>
+        </svg>
+      </div>
+
+      <section id="menu" class="screen">
+        <div class="menu-head">
+          <h1 class="logo"><span class="logo-color"><b>C</b><b>r</b><b>o</b><b>w</b><b>d</b></span><br>Pass</h1>
+          <p class="tagline">Turn the crowd into its own way through.</p>
+        </div>
+        <div class="level-list" id="level-list"></div>
+      </section>
+
+      <section id="modal-win" class="modal">
+        <div class="card">
+          <h2>LEVEL COMPLETE!</h2>
+          <p id="win-text">Nice.</p>
+          <div class="reward"><i class="coin"></i><span id="win-reward">+50</span></div>
+          <button id="win-next" class="btn primary" type="button">NEXT LEVEL</button>
+          <button id="win-replay" class="btn secondary" type="button">REPLAY</button>
+          <button id="win-home" class="btn ghost" type="button">HOME</button>
+        </div>
+      </section>
+
+      <section id="modal-fail" class="modal">
+        <div class="card fail">
+          <h2 id="fail-title">NOT ENOUGH</h2>
+          <p id="fail-text">So close!</p>
+          <button id="fail-retry" class="btn primary" type="button">TRY AGAIN</button>
+          <button id="fail-home" class="btn ghost" type="button">HOME</button>
+        </div>
+      </section>
+
+      <section id="modal-settings" class="modal">
+        <div class="card">
+          <h2>PAUSED</h2>
+          <button id="set-resume" class="btn primary" type="button">RESUME</button>
+          <button id="set-sound" class="btn secondary" type="button">SOUND: ON</button>
+          <button id="set-restart" class="btn secondary" type="button">RESTART LEVEL</button>
+          <button id="set-home" class="btn ghost" type="button">HOME</button>
+        </div>
+      </section>
+
+      <div id="loading">Loading…</div>
+    </div>
+  </div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
